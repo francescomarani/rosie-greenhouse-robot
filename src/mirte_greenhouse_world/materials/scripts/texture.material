@@ -1,0 +1,153 @@
+material FlowerImageMaterial
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial1
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox1.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial2
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox2.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial3
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox3.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial4
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox4.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial5
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox5.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial6
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox6.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial7
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox7.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial8
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox8.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial9
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox9.jpeg
+      }
+    }
+  }
+}
+
+material FlowerImageMaterial10
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture flowerBox10.jpeg
+      }
+    }
+  }
+}

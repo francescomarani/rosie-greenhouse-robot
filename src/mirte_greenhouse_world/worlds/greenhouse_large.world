@@ -1,0 +1,413 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="greenhouse_world">
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <gravity>0 0 -9.81</gravity>
+
+    <model name="greenhouse_floor">
+      <static>true</static>
+      <pose>2.500 7.50 -0.010 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>5.000 15.000 0.020</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>5.000 15.000 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 0.6 0.6 1.0</ambient>
+            <diffuse>0.6 0.6 0.6 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_left">
+      <static>true</static>
+      <pose>-0.050 7.50 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.100 15.200 1.000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.100 15.200 1.000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1.0</ambient>
+            <diffuse>0.8 0.8 0.8 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_right">
+      <static>true</static>
+      <pose>5.050 7.50 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.100 15.200 1.000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.100 15.200 1.000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1.0</ambient>
+            <diffuse>0.8 0.8 0.8 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_bottom">
+      <static>true</static>
+      <pose>2.50 -0.050 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>5.200 0.100 1.000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>5.200 0.100 1.000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1.0</ambient>
+            <diffuse>0.8 0.8 0.8 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_top">
+      <static>true</static>
+      <pose>2.50 15.050 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>5.200 0.100 1.000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>5.200 0.100 1.000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1.0</ambient>
+            <diffuse>0.8 0.8 0.8 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table_T1">
+      <static>true</static>
+      <pose>2.50 13.50 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial1</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table_T2">
+      <static>true</static>
+      <pose>2.50 12.0 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial2</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table_T3">
+      <static>true</static>
+      <pose>2.500 10.50 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial3</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table_T4">
+      <static>true</static>
+      <pose>1.25 8.5 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.250 1.100 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.250 1.100 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial4</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    
+    <model name="table_T5">
+      <static>true</static>
+      <pose>3.75 8.5 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.250 1.100 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.250 1.100 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial5</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+
+    
+    <model name="table_T6">
+      <static>true</static>
+      <pose>1.25 6.0 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.250 1.100 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.250 1.100 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial6</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <model name="table_T7">
+      <static>true</static>
+      <pose>3.75 6.0 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.250 1.100 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.250 1.100 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial7</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+ 
+    <model name="table_T8">
+      <static>true</static>
+      <pose>2.5 4.5 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+		<size>1.100 0.250 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial8</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  
+<model name="table_T9">
+      <static>true</static>
+      <pose>2.5 3.0 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial9</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <model name="table_T10">
+      <static>true</static>
+      <pose>2.5 1.5 0.250 0 0 0</pose> 
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size> </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.100 0.250 0.500</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://mirte_greenhouse_world/materials/scripts</uri>
+              <uri>model://mirte_greenhouse_world/materials/textures</uri>
+              <name>FlowerImageMaterial10</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+     
+
+  </world>
+</sdf>

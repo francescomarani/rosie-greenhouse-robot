@@ -1,0 +1,27 @@
+# Wheel odometry and IMU, combined in one estimate of the motion of the robot.
+ekf_filter_node:
+  ros__parameters:
+    frequency: 30.0  # [Hz]
+    sensor_timeout: 0.2  # [s]
+    two_d_mode: true
+    publish_tf: true
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    # Every sensor has a table of what to use:
+    #   x, y, z,  roll, pitch, yaw,  vx, vy, vz,  turn rates x, y, z,  ax, ay, az
+
+    # The wheels give the speed. Their position and turn rate are left out, because the wheels
+    # slip when the robot turns.
+    odom0: /odom
+    odom0_config: [false, false, false,  false, false, false,
+                   true, true, false,  false, false, false,
+                   false, false, false]
+
+    # The gyroscope gives the turn rate.
+    imu0: /imu_plugin/out  # simulator; the real robot publishes /io/imu/movement/data
+    imu0_config: [false, false, false,  false, false, false,
+                  false, false, false,  false, false, true,
+                  false, false, false]
