@@ -1,0 +1,12 @@
+string view_name
+float32 velocity_scale
+float32 acceleration_scale
+---
+bool success
+string reached_view
+int32 moveit_error_code
+string completion_reason
+---
+string current_state
+string latest_status_message
+string target_view

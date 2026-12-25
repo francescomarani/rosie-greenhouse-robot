@@ -1,0 +1,31 @@
+arm_named_view_server:
+  ros__parameters:
+    action_name: /arm_scan/move_view
+    move_action_name: /move_action
+    joint_state_topic: /joint_states
+
+    # Conservative travel pose used when the base moves between box waypoints.
+    # This folds the arm backward over the robot for travel after GUI validation.
+    safe_pose: [0.0, 1.4, -1.2, -1.4]
+
+    # Side inspection view for looking at the long face of a plant table.
+    side_view_pose: [0.0, -0.6, -1.2, 0.0]
+
+    # Higher, more downward-looking view for inspecting inside the plant table.
+    inside_view_pose: [0.0, -0.6, -0.2, -1.4]
+
+    joint_tolerance: 0.03
+    allowed_planning_time: 6.0
+    planning_pipeline_id: pilz_industrial_motion_planner
+    planner_id: PTP
+    velocity_scale: 0.16
+    acceleration_scale: 0.12
+    min_velocity_scale: 0.02
+    max_velocity_scale: 0.35
+    min_acceleration_scale: 0.02
+    max_acceleration_scale: 0.30
+    settle_sec: 0.3
+    stable_velocity_threshold: -1.0
+    stable_position_delta: 0.004
+    stable_hold_sec: 0.2
+    max_stabilize_sec: 12.0
