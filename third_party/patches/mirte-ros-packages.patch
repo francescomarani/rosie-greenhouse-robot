@@ -1,0 +1,897 @@
+diff --git a/mirte_control/mirte_master_arm_control/bringup/config/mirte_master_arm_control.yaml b/mirte_control/mirte_master_arm_control/bringup/config/mirte_master_arm_control.yaml
+index 423dd03..6a4cade 100644
+--- a/mirte_control/mirte_master_arm_control/bringup/config/mirte_master_arm_control.yaml
++++ b/mirte_control/mirte_master_arm_control/bringup/config/mirte_master_arm_control.yaml
+@@ -8,8 +8,7 @@
+     mirte_master_arm_controller:
+       type: joint_trajectory_controller/JointTrajectoryController
+ 
+-    mirte_master_gripper_controller:
+-      type: position_controllers/GripperActionController
++
+ 
+ /**/mirte_master_arm_controller:
+   ros__parameters:
+@@ -36,6 +35,4 @@
+       stopped_velocity_tolerance: 0.01 # Defaults to 0.01
+       goal_time: 0.0 # Defaults to 0.0 (start immediately)
+ 
+-/**/mirte_master_gripper_controller:
+-  ros__parameters:
+-    joint: gripper_joint
++
+diff --git a/mirte_control/mirte_master_arm_control/bringup/launch/mirte_master_arm_control.launch.py b/mirte_control/mirte_master_arm_control/bringup/launch/mirte_master_arm_control.launch.py
+index ba423f9..e41c4de 100644
+--- a/mirte_control/mirte_master_arm_control/bringup/launch/mirte_master_arm_control.launch.py
++++ b/mirte_control/mirte_master_arm_control/bringup/launch/mirte_master_arm_control.launch.py
+@@ -108,7 +108,7 @@ def generate_launch_description():
+     robot_controller_spawner = Node(
+         package="controller_manager",
+         executable="spawner",
+-        arguments=["mirte_master_arm_controller", "mirte_master_gripper_controller"],
++        arguments=["mirte_master_arm_controller"],
+     )
+ 
+     nodes = [
+diff --git a/mirte_description/mirte_master_description/urdf/arm.xacro b/mirte_description/mirte_master_description/urdf/arm.xacro
+index c0380a0..06eb573 100644
+--- a/mirte_description/mirte_master_description/urdf/arm.xacro
++++ b/mirte_description/mirte_master_description/urdf/arm.xacro
+@@ -177,7 +177,8 @@
+             velocity="2.0"
+         />
+     </joint>
+-    <link
++
++        <link
+         name="wrist">
+         <inertial>
+             <origin
+@@ -217,6 +218,7 @@
+             </geometry>
+         </collision>
+     </link>
++
+     <joint
+         name="wrist_joint"
+         type="revolute">
+@@ -236,374 +238,6 @@
+             velocity="2.0"
+         />
+     </joint>
+-    <link
+-        name="gripper">
+-        <inertial>
+-            <origin
+-                xyz="0.0128439388984141 0.00467107677719844 -0.023531822516204"
+-                rpy="0 0 0" />
+-            <mass
+-                value="0.0109603788959771" />
+-            <inertia
+-                ixx="1.64287457972505E-06"
+-                ixy="-2.54915969005551E-10"
+-                ixz="-3.17766452649769E-07"
+-                iyy="2.96639543247368E-06"
+-                iyz="-7.8877045337556E-08"
+-                izz="1.49193844890504E-06" />
+-        </inertial>
+-        <visual>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/Gripper.STL" />
+-            </geometry>
+-            <material
+-                name="">
+-                <color
+-                    rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+-            </material>
+-        </visual>
+-        <collision>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/Gripper.STL" />
+-            </geometry>
+-        </collision>
+-    </link>
+-    <joint
+-        name="gripper_joint"
+-        type="revolute">
+-        <origin
+-            xyz="0.0435 -0.012 0.0045"
+-            rpy="-1.5708 0 0" />
+-        <parent
+-            link="wrist" />
+-        <child
+-            link="gripper" />
+-        <axis
+-            xyz="0 -1 0" />
+-        <limit
+-            lower="-.20"
+-            upper="0.25"
+-            effort="2.0"
+-            velocity="2.0"
+-        />
+-    </joint>
+-
+-   <link
+-        name="_gripper_link_r">
+-        <inertial>
+-            <origin
+-                xyz="-1.28017477174502E-08 0.00327806945611438 -0.015628977594268"
+-                rpy="0 0 0" />
+-            <mass
+-                value="0.00257857268754656" />
+-            <inertia
+-                ixx="4.78055533789155E-07"
+-                ixy="-5.230783542464E-14"
+-                ixz="-2.66258471113313E-13"
+-                iyy="4.85504704619794E-07"
+-                iyz="-3.012555423281E-08"
+-                izz="3.42900323604584E-08" />
+-        </inertial>
+-        <visual>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/_gripper_link_r.STL" />
+-            </geometry>
+-            <material
+-                name="">
+-                <color
+-                    rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+-            </material>
+-        </visual>
+-        <collision>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/_gripper_link_r.STL" />
+-            </geometry>
+-        </collision>
+-    </link>
+-    <joint
+-        name="_gripper_link_joint_r"
+-        type="revolute">
+-        <origin
+-            xyz="0.0605 0.0205 -0.0055"
+-            rpy="1.5708 0 -1.3641" />
+-        <parent
+-            link="wrist" />
+-        <child
+-            link="_gripper_link_r" />
+-        <axis
+-            xyz="0 -1 0" />
+-        <limit
+-            lower="-3.14"
+-            upper="3.14"
+-            effort="0.0"
+-            velocity="0.0" />
+-        <mimic joint="gripper_joint" multiplier="1.4"/>
+-    </joint>
+-
+-    <link
+-        name="gripper_finger_r">
+-        <inertial>
+-            <origin
+-                xyz="0.0053582194655247 0.00456985538673528 -0.0146658643393019"
+-                rpy="0 0 0" />
+-            <mass
+-                value="0.00531205810762776" />
+-            <inertia
+-                ixx="6.56191216382328E-07"
+-                ixy="4.9417968242523E-09"
+-                ixz="-1.23756532787867E-07"
+-                iyy="7.67327744037516E-07"
+-                iyz="3.35637410041389E-08"
+-                izz="1.97644006824673E-07" />
+-        </inertial>
+-        <visual>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/gripper_finger_r.STL" />
+-            </geometry>
+-            <material
+-                name="">
+-                <color
+-                    rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+-            </material>
+-        </visual>
+-        <collision>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/gripper_finger_r.STL" />
+-            </geometry>
+-        </collision>
+-    </link>
+-    <joint
+-        name="gripper_finger_joint_r"
+-        type="fixed">
+-        <origin
+-            xyz="0 0.01 -0.037"
+-            rpy="0 0.20667 3.1416" />
+-        <parent
+-            link="_gripper_link_r" />
+-        <child
+-            link="gripper_finger_r" />
+-        <axis
+-            xyz="0 0 1" />
+-    </joint>
+-    <link
+-        name="_gripper_link_l">
+-        <inertial>
+-            <origin
+-                xyz="-2.05686406795635E-09 0.00327805387383495 -0.0156289677422455"
+-                rpy="0 0 0" />
+-            <mass
+-                value="0.0025785751096632" />
+-            <inertia
+-                ixx="4.78055731035803E-07"
+-                ixy="1.11114248069431E-14"
+-                ixz="5.45978048241403E-14"
+-                iyy="4.85504889003676E-07"
+-                iyz="-3.01256260104972E-08"
+-                izz="3.4290092499709E-08" />
+-        </inertial>
+-        <visual>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/_gripper_link_l.STL" />
+-            </geometry>
+-            <material
+-                name="">
+-                <color
+-                    rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+-            </material>
+-        </visual>
+-        <collision>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/_gripper_link_l.STL" />
+-            </geometry>
+-        </collision>
+-    </link>
+-    <joint
+-        name="_gripper_link_joint_l"
+-        type="revolute">
+-        <origin
+-            xyz="0.0605 -0.0205 -0.0055"
+-            rpy="1.5708 0 -1.7775" />
+-        <parent
+-            link="wrist" />
+-        <child
+-            link="_gripper_link_l" />
+-        <axis
+-            xyz="0 -1 0" />
+-        <limit
+-            lower="-3.14"
+-            upper="3.14"
+-            effort="0.0"
+-            velocity="0.0" />
+-        <mimic joint="gripper_joint" multiplier="-1.4"/>
+-    </joint>
+-    <link
+-        name="gripper_finger_l">
+-        <inertial>
+-            <origin
+-                xyz="0.00535821399237165 0.00543015238565805 -0.0146658496889369"
+-                rpy="0 0 0" />
+-            <mass
+-                value="0.00531205810762777" />
+-            <inertia
+-                ixx="6.56191216382329E-07"
+-                ixy="-4.94179682425222E-09"
+-                ixz="-1.23756532787868E-07"
+-                iyy="7.67327744037519E-07"
+-                iyz="-3.35637410041387E-08"
+-                izz="1.97644006824674E-07" />
+-        </inertial>
+-        <visual>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/gripper_finger_l.STL" />
+-            </geometry>
+-            <material
+-                name="">
+-                <color
+-                    rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+-            </material>
+-        </visual>
+-        <collision>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/gripper_finger_l.STL" />
+-            </geometry>
+-        </collision>
+-    </link>
+-    <joint
+-        name="gripper_finger_joint_l"
+-        type="fixed">
+-        <origin
+-            xyz="0 0 -0.037"
+-            rpy="0 0.20667 0" />
+-        <parent
+-            link="_gripper_link_l" />
+-        <child
+-            link="gripper_finger_l" />
+-        <axis
+-            xyz="0 0 1" />
+-    </joint>
+-    <link
+-        name="_Gripper_r">
+-        <inertial>
+-            <origin
+-                xyz="-0.011058953981311 0.00572378908343621 -0.0203029402870159"
+-                rpy="0 0 0" />
+-            <mass
+-                value="0.0127576574866818" />
+-            <inertia
+-                ixx="1.91784274511554E-06"
+-                ixy="-2.13316668505462E-10"
+-                ixz="3.18097729104346E-07"
+-                iyy="3.19294602407598E-06"
+-                iyz="-1.86219200901589E-07"
+-                izz="1.63755141963222E-06" />
+-        </inertial>
+-        <visual>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/_Gripper_r.STL" />
+-            </geometry>
+-            <material
+-                name="">
+-                <color
+-                    rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+-            </material>
+-        </visual>
+-        <collision>
+-            <origin
+-                xyz="0 0 0"
+-                rpy="0 0 0" />
+-            <geometry>
+-                <mesh
+-                    filename="package://mirte_master_description/meshes/_Gripper_r.STL" />
+-            </geometry>
+-        </collision>
+-    </link>
+-    <joint
+-        name="_Gripper_joint_r"
+-        type="revolute">
+-        <origin
+-            xyz="0.0435 0.012 0.0045"
+-            rpy="-1.5708 0 -3.1416" />
+-        <parent
+-            link="wrist" />
+-        <child
+-            link="_Gripper_r" />
+-        <axis
+-            xyz="0 -1 0" />
+-        <limit
+-            lower="-.25"
+-            upper="0.20"
+-            effort="2.0"
+-            velocity="2.0"
+-        />
+-        <mimic joint="gripper_joint" multiplier="-1"/>
+-    </joint>
+-
+-
+-
+-<gazebo>
+-    <plugin filename="libgazebo_grasp_fix.so" name="gazebo_grasp_fix">
+-       <arm>
+-          <arm_name>finger_gripper</arm_name>
+-          <palm_link>wrist</palm_link>
+-          <gripper_link>gripper</gripper_link>
+-          <gripper_link>_Gripper_r</gripper_link>
+-          <gripper_link>_gripper_link_l</gripper_link>
+-          <gripper_link>gripper_finger_l</gripper_link>
+-          <gripper_link>_gripper_link_r</gripper_link>
+-          <gripper_link>gripper_finger_r</gripper_link>
+-       </arm>
+-       <forces_angle_tolerance>100</forces_angle_tolerance>
+-       <update_rate>4</update_rate>
+-       <grip_count_threshold>4</grip_count_threshold>
+-       <max_grip_count>8</max_grip_count>
+-       <release_tolerance>0.005</release_tolerance>
+-       <disable_collisions_on_attach>false</disable_collisions_on_attach>
+-    </plugin>
+-</gazebo>
+ 
+ 
+ </robot>
+diff --git a/mirte_description/mirte_master_description/urdf/arm_camera.xacro b/mirte_description/mirte_master_description/urdf/arm_camera.xacro
+new file mode 100644
+index 0000000..6b13366
+--- /dev/null
++++ b/mirte_description/mirte_master_description/urdf/arm_camera.xacro
+@@ -0,0 +1,54 @@
++<?xml version="1.0"?>
++<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
++
++  <xacro:macro name="arm_sensor_camera" params="prefix parent_link">
++
++    <!-- Physical Link -->
++    <link name="${prefix}camera_link">
++      <visual>
++        <geometry><box size="0.01 0.02 0.01"/></geometry>
++        <material name="red"><color rgba="1 0 0 1"/></material>
++      </visual>
++    </link>
++
++    <!-- Joint connecting to the Arm -->
++    <joint name="${prefix}camera_joint" type="fixed">
++      <parent link="${parent_link}"/>
++      <child link="${prefix}camera_link"/>
++      <!-- <origin xyz="0.0 0.14 -0.01" rpy="0 1.57 1.57"/>  -->
++      <!-- <origin xyz="0.0435 -0.012 0.0045" rpy="0 0 0"/>  -->
++      <origin xyz="0.0 0.0 0.01" rpy="3.1459 0 0"/>
++    </joint>
++
++    <!-- Optical Link for ROS Data -->
++    <link name="${prefix}camera_link_optical"/>
++    <joint name="${prefix}camera_optical_joint" type="fixed">
++      <origin xyz="0 0 0" rpy="-1.57 0 -1.57"/>
++      <parent link="${prefix}camera_link"/>
++      <child link="${prefix}camera_link_optical"/>
++    </joint>
++
++    <!-- Gazebo Sensor Plugin -->
++    <gazebo reference="${prefix}camera_link">
++      <sensor type="camera" name="${prefix}camera">
++        <update_rate>30.0</update_rate>
++        <camera>
++          <horizontal_fov>1.3962634</horizontal_fov>
++          <image>
++            <width>640</width>
++            <height>480</height>
++            <format>R8G8B8</format>
++          </image>
++        </camera>
++        <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
++          <ros>
++            <namespace>/mirte</namespace>
++            <remapping>image_raw:=${prefix}camera/image_raw</remapping>
++          </ros>
++          <frame_name>${prefix}camera_link_optical</frame_name>
++        </plugin>
++      </sensor>
++    </gazebo>
++
++  </xacro:macro>
++</robot>
+diff --git a/mirte_description/mirte_master_description/urdf/mirte_master.xacro b/mirte_description/mirte_master_description/urdf/mirte_master.xacro
+index 9e3b3b8..f4f721c 100644
+--- a/mirte_description/mirte_master_description/urdf/mirte_master.xacro
++++ b/mirte_description/mirte_master_description/urdf/mirte_master.xacro
+@@ -12,6 +12,7 @@
+   <xacro:arg name="lidar_enable" default="True" />
+   <xacro:arg name="depth_camera_enable" default="True" />
+   <xacro:arg name="imu_enable" default="True" />
++  <xacro:arg name="publish_odom_tf" default="true" />
+   <xacro:arg name="sim" default="False" />
+ 
+   <xacro:property name="camera_name" value="camera" lazy_eval="False"/>
+@@ -35,6 +36,7 @@
+   </material>
+ 
+   <xacro:include filename="$(find mirte_master_description)/urdf/mirte_master_base.gazebo.xacro" />
++  <xacro:include filename="$(find mirte_master_description)/urdf/arm_camera.xacro" />
+ 
+   <xacro:if value="$(arg depth_camera_enable)">
+     <xacro:include filename="$(find mirte_master_description)/urdf/orbbec_astra_plus_pro.xacro" />
+@@ -295,7 +297,11 @@
+ 
+   <xacro:if value="$(arg arm_enable)">
+     <xacro:include filename="$(find mirte_master_description)/urdf/arm.xacro" />
++    <!-- <xacro:arm_sensor_camera prefix="arm_" parent_link="elbow" /> -->
++    <xacro:arm_sensor_camera prefix="arm_" parent_link="wrist" />
+   </xacro:if>
++  
++  
+ 
+ 
+ </robot>
+diff --git a/mirte_description/mirte_master_description/urdf/ros2_control.xacro b/mirte_description/mirte_master_description/urdf/ros2_control.xacro
+index 10f5c11..5ec7c2f 100644
+--- a/mirte_description/mirte_master_description/urdf/ros2_control.xacro
++++ b/mirte_description/mirte_master_description/urdf/ros2_control.xacro
+@@ -82,54 +82,11 @@
+         </state_interface>
+         <state_interface name="velocity" />
+     </joint>
+-</ros2_control>
+-
+-
+-<ros2_control name="ros2_gripper_control" type="system">
+-     <hardware>
+-        <xacro:if value="$(arg sim)">
+-          <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+-        </xacro:if>
+-        <xacro:unless value="$(arg sim)">
+-          <plugin>mirte_master_arm_control/MirteMasterArmHWInterface</plugin>
+-        </xacro:unless>
+-      </hardware>
+-
+-    <joint name="gripper_joint">
+-        <command_interface name="position" />
+-        <state_interface name="position" />
+-        <state_interface name="velocity" />
+-    </joint>
+ 
+-    <xacro:if value="$(arg sim)">
+-
+-      <joint name="_Gripper_joint_r">
+-        <param name="mimic">gripper_joint</param>
+-        <param name="multiplier">-1</param>
+-        <command_interface name="position"/>
+-        <state_interface name="position" />
+-        <state_interface name="velocity" />
+-      </joint>
+-
+-      <joint name="_gripper_link_joint_l">
+-        <param name="mimic">gripper_joint</param>
+-        <param name="multiplier">-1.4</param> 
+-        <command_interface name="position"/>
+-        <state_interface name="position" />
+-        <state_interface name="velocity" />
+-      </joint>
++</ros2_control>
+ 
+-      <joint name="_gripper_link_joint_r">
+-        <param name="mimic">gripper_joint</param>
+-        <param name="multiplier">1.4</param>  
+-        <command_interface name="position"/>
+-        <state_interface name="position" />
+-        <state_interface name="velocity" />
+-      </joint>
+ 
+-    </xacro:if>
+ 
+-</ros2_control>
+ 
+ <gazebo>
+     <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+@@ -140,6 +97,7 @@
+     </plugin>
+     <plugin filename="libgazebo_ros_planar_move.so" name="gazebo_planar_move">
+        <robot_base_frame>base_link</robot_base_frame> 
++       <publish_odom_tf>$(arg publish_odom_tf)</publish_odom_tf>
+     </plugin>
+     <plugin name="libgazebo_ros_p3d" filename="libgazebo_ros_p3d.so">
+         <ros>
+diff --git a/mirte_moveit_config/config/joint_limits.yaml b/mirte_moveit_config/config/joint_limits.yaml
+index 2650fbc..c436464 100644
+--- a/mirte_moveit_config/config/joint_limits.yaml
++++ b/mirte_moveit_config/config/joint_limits.yaml
+@@ -11,8 +11,8 @@ joint_limits:
+   elbow_joint:
+     has_velocity_limits: true
+     max_velocity: 2.0
+-    has_acceleration_limits: false
+-    max_acceleration: 0.0
++    has_acceleration_limits: true
++    max_acceleration: 1.0
+   gripper_joint:
+     has_velocity_limits: true
+     max_velocity: 2.0
+@@ -21,15 +21,15 @@ joint_limits:
+   shoulder_lift_joint:
+     has_velocity_limits: true
+     max_velocity: 2.0
+-    has_acceleration_limits: false
+-    max_acceleration: 0.0
++    has_acceleration_limits: true
++    max_acceleration: 1.0
+   shoulder_pan_joint:
+     has_velocity_limits: true
+     max_velocity: 2.0
+-    has_acceleration_limits: false
+-    max_acceleration: 0.0
++    has_acceleration_limits: true
++    max_acceleration: 1.0
+   wrist_joint:
+     has_velocity_limits: true
+     max_velocity: 2.0
+-    has_acceleration_limits: false
+-    max_acceleration: 0.0
++    has_acceleration_limits: true
++    max_acceleration: 1.0
+diff --git a/mirte_moveit_config/config/mirte_master_arm_scan.srdf b/mirte_moveit_config/config/mirte_master_arm_scan.srdf
+new file mode 100644
+index 0000000..d102b90
+--- /dev/null
++++ b/mirte_moveit_config/config/mirte_master_arm_scan.srdf
+@@ -0,0 +1,187 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!--This does not replace URDF, and is not an extension of URDF.
++    This is a format for representing semantic information about the robot structure.
++    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
++-->
++<robot name="mirte_master">
++    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
++    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
++    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
++    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
++    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
++    <group name="mirte_arm">
++        <chain base_link="frame_link" tip_link="arm_camera_link_optical"/>
++    </group>
++    <group name="mirte_gripper">
++        <link name="gripper"/>
++    </group>
++    <!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->
++    <group_state name="home" group="mirte_arm">
++        <joint name="elbow_joint" value="0"/>
++        <joint name="shoulder_lift_joint" value="0"/>
++        <joint name="shoulder_pan_joint" value="0"/>
++        <joint name="wrist_joint" value="0"/>
++    </group_state>
++    <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
++    <end_effector name="mirte_gripper" parent_link="wrist" group="mirte_gripper"/>
++    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
++    <disable_collisions link1="_Gripper_r" link2="arm_camera_link" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="_gripper_link_l" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="_gripper_link_r" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="camera_link" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="elbow" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="front_left_sonar" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="front_right_sonar" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="gripper" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="gripper_finger_l" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="gripper_finger_r" reason="Default"/>
++    <disable_collisions link1="_Gripper_r" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="_Gripper_r" link2="wrist" reason="Adjacent"/>
++    <disable_collisions link1="_gripper_link_l" link2="arm_camera_link" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="_gripper_link_r" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="camera_link" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="elbow" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="front_right_sonar" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="gripper" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="gripper_finger_l" reason="Adjacent"/>
++    <disable_collisions link1="_gripper_link_l" link2="gripper_finger_r" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="_gripper_link_l" link2="wrist" reason="Adjacent"/>
++    <disable_collisions link1="_gripper_link_r" link2="arm_camera_link" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="camera_link" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="elbow" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="front_left_sonar" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="front_right_sonar" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="gripper" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="gripper_finger_l" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="gripper_finger_r" reason="Adjacent"/>
++    <disable_collisions link1="_gripper_link_r" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="_gripper_link_r" link2="wrist" reason="Adjacent"/>
++    <disable_collisions link1="arm_camera_link" link2="elbow" reason="Never"/>
++    <disable_collisions link1="arm_camera_link" link2="gripper" reason="Default"/>
++    <disable_collisions link1="arm_camera_link" link2="gripper_finger_l" reason="Default"/>
++    <disable_collisions link1="arm_camera_link" link2="gripper_finger_r" reason="Default"/>
++    <disable_collisions link1="arm_camera_link" link2="wrist" reason="Adjacent"/>
++    <disable_collisions link1="camera_link" link2="elbow" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="frame_link" reason="Adjacent"/>
++    <disable_collisions link1="camera_link" link2="front_left_sonar" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="front_left_wheel" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="front_right_sonar" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="front_right_wheel" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="gripper" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="gripper_finger_l" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="gripper_finger_r" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="rear_left_sonar" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="rear_left_wheel" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="rear_right_sonar" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="rear_right_wheel" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="camera_link" link2="shoulder_pan" reason="Default"/>
++    <disable_collisions link1="camera_link" link2="wrist" reason="Never"/>
++    <disable_collisions link1="elbow" link2="front_left_sonar" reason="Never"/>
++    <disable_collisions link1="elbow" link2="front_right_sonar" reason="Never"/>
++    <disable_collisions link1="elbow" link2="front_right_wheel" reason="Never"/>
++    <disable_collisions link1="elbow" link2="gripper" reason="Never"/>
++    <disable_collisions link1="elbow" link2="gripper_finger_l" reason="Never"/>
++    <disable_collisions link1="elbow" link2="gripper_finger_r" reason="Never"/>
++    <disable_collisions link1="elbow" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="elbow" link2="shoulder_lift" reason="Adjacent"/>
++    <disable_collisions link1="elbow" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="elbow" link2="wrist" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="front_left_sonar" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="front_left_wheel" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="front_right_sonar" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="front_right_wheel" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="lidar_base" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="rear_left_sonar" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="rear_left_wheel" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="rear_right_sonar" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="rear_right_wheel" reason="Adjacent"/>
++    <disable_collisions link1="frame_link" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="frame_link" link2="shoulder_pan" reason="Adjacent"/>
++    <disable_collisions link1="front_left_sonar" link2="front_left_wheel" reason="Never"/>
++    <disable_collisions link1="front_left_sonar" link2="front_right_sonar" reason="Adjacent"/>
++    <disable_collisions link1="front_left_sonar" link2="front_right_wheel" reason="Never"/>
++    <disable_collisions link1="front_left_sonar" link2="gripper_finger_r" reason="Never"/>
++    <disable_collisions link1="front_left_sonar" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="front_left_sonar" link2="rear_left_sonar" reason="Adjacent"/>
++    <disable_collisions link1="front_left_sonar" link2="rear_left_wheel" reason="Never"/>
++    <disable_collisions link1="front_left_sonar" link2="rear_right_sonar" reason="Adjacent"/>
++    <disable_collisions link1="front_left_sonar" link2="rear_right_wheel" reason="Never"/>
++    <disable_collisions link1="front_left_sonar" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="front_left_sonar" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="front_left_sonar" link2="wrist" reason="Never"/>
++    <disable_collisions link1="front_left_wheel" link2="front_right_sonar" reason="Never"/>
++    <disable_collisions link1="front_left_wheel" link2="front_right_wheel" reason="Never"/>
++    <disable_collisions link1="front_left_wheel" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="front_left_wheel" link2="rear_left_sonar" reason="Never"/>
++    <disable_collisions link1="front_left_wheel" link2="rear_left_wheel" reason="Never"/>
++    <disable_collisions link1="front_left_wheel" link2="rear_right_sonar" reason="Never"/>
++    <disable_collisions link1="front_left_wheel" link2="rear_right_wheel" reason="Never"/>
++    <disable_collisions link1="front_left_wheel" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="front_left_wheel" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="front_right_sonar" link2="front_right_wheel" reason="Default"/>
++    <disable_collisions link1="front_right_sonar" link2="gripper" reason="Never"/>
++    <disable_collisions link1="front_right_sonar" link2="gripper_finger_r" reason="Never"/>
++    <disable_collisions link1="front_right_sonar" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="front_right_sonar" link2="rear_left_sonar" reason="Adjacent"/>
++    <disable_collisions link1="front_right_sonar" link2="rear_left_wheel" reason="Never"/>
++    <disable_collisions link1="front_right_sonar" link2="rear_right_sonar" reason="Adjacent"/>
++    <disable_collisions link1="front_right_sonar" link2="rear_right_wheel" reason="Never"/>
++    <disable_collisions link1="front_right_sonar" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="front_right_sonar" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="front_right_sonar" link2="wrist" reason="Never"/>
++    <disable_collisions link1="front_right_wheel" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="front_right_wheel" link2="rear_left_sonar" reason="Never"/>
++    <disable_collisions link1="front_right_wheel" link2="rear_left_wheel" reason="Never"/>
++    <disable_collisions link1="front_right_wheel" link2="rear_right_sonar" reason="Never"/>
++    <disable_collisions link1="front_right_wheel" link2="rear_right_wheel" reason="Never"/>
++    <disable_collisions link1="front_right_wheel" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="front_right_wheel" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="gripper" link2="gripper_finger_l" reason="Default"/>
++    <disable_collisions link1="gripper" link2="gripper_finger_r" reason="Never"/>
++    <disable_collisions link1="gripper" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="gripper" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="gripper" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="gripper" link2="wrist" reason="Adjacent"/>
++    <disable_collisions link1="gripper_finger_l" link2="gripper_finger_r" reason="Never"/>
++    <disable_collisions link1="gripper_finger_l" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="gripper_finger_l" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="gripper_finger_l" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="gripper_finger_l" link2="wrist" reason="Never"/>
++    <disable_collisions link1="gripper_finger_r" link2="lidar_base" reason="Never"/>
++    <disable_collisions link1="gripper_finger_r" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="gripper_finger_r" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="gripper_finger_r" link2="wrist" reason="Never"/>
++    <disable_collisions link1="lidar_base" link2="rear_left_sonar" reason="Never"/>
++    <disable_collisions link1="lidar_base" link2="rear_left_wheel" reason="Never"/>
++    <disable_collisions link1="lidar_base" link2="rear_right_sonar" reason="Never"/>
++    <disable_collisions link1="lidar_base" link2="rear_right_wheel" reason="Never"/>
++    <disable_collisions link1="lidar_base" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="lidar_base" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="lidar_base" link2="wrist" reason="Never"/>
++    <disable_collisions link1="rear_left_sonar" link2="rear_left_wheel" reason="Never"/>
++    <disable_collisions link1="rear_left_sonar" link2="rear_right_sonar" reason="Adjacent"/>
++    <disable_collisions link1="rear_left_sonar" link2="rear_right_wheel" reason="Never"/>
++    <disable_collisions link1="rear_left_sonar" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="rear_left_sonar" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="rear_left_wheel" link2="rear_right_sonar" reason="Never"/>
++    <disable_collisions link1="rear_left_wheel" link2="rear_right_wheel" reason="Never"/>
++    <disable_collisions link1="rear_left_wheel" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="rear_left_wheel" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="rear_right_sonar" link2="rear_right_wheel" reason="Default"/>
++    <disable_collisions link1="rear_right_sonar" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="rear_right_sonar" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="rear_right_wheel" link2="shoulder_lift" reason="Never"/>
++    <disable_collisions link1="rear_right_wheel" link2="shoulder_pan" reason="Never"/>
++    <disable_collisions link1="shoulder_lift" link2="shoulder_pan" reason="Adjacent"/>
++    <disable_collisions link1="shoulder_lift" link2="wrist" reason="Never"/>
++    <disable_collisions link1="shoulder_pan" link2="wrist" reason="Never"/>
++</robot>
+diff --git a/mirte_moveit_config/config/moveit_controllers_arm_scan.yaml b/mirte_moveit_config/config/moveit_controllers_arm_scan.yaml
+new file mode 100644
+index 0000000..df07c7f
+--- /dev/null
++++ b/mirte_moveit_config/config/moveit_controllers_arm_scan.yaml
+@@ -0,0 +1,19 @@
++# MoveIt controller profile for flower scanning.
++# The gripper is intentionally not exposed here because the scan demo keeps it
++# fixed and only commands the four arm joints.
++
++moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
++
++moveit_simple_controller_manager:
++  controller_names:
++    - mirte_master_arm_controller
++
++  mirte_master_arm_controller:
++    type: FollowJointTrajectory
++    action_ns: follow_joint_trajectory
++    default: true
++    joints:
++      - shoulder_pan_joint
++      - shoulder_lift_joint
++      - elbow_joint
++      - wrist_joint
+diff --git a/mirte_moveit_config/launch/move_group_arm_scan.launch.py b/mirte_moveit_config/launch/move_group_arm_scan.launch.py
+new file mode 100644
+index 0000000..80ae48c
+--- /dev/null
++++ b/mirte_moveit_config/launch/move_group_arm_scan.launch.py
+@@ -0,0 +1,44 @@
++from launch import LaunchDescription
++from launch.actions import DeclareLaunchArgument
++from launch.substitutions import LaunchConfiguration
++from launch_ros.actions import SetParameter
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_move_group_launch
++
++
++def generate_launch_description():
++    use_sim_time_arg = DeclareLaunchArgument(
++        "use_sim_time",
++        default_value="false",
++        description="Use Gazebo simulation clock when running MoveIt in simulation",
++    )
++    arm_camera_roll_arg = DeclareLaunchArgument(
++        "arm_camera_roll",
++        default_value="3.141592653589793",
++        description="Roll offset around the wrist-camera forward axis, in radians.",
++    )
++
++    moveit_config = (
++        MoveItConfigsBuilder("mirte_master", package_name="mirte_moveit_config")
++        .robot_description(
++            mappings={
++                "gripper_enable": "False",
++                "arm_camera_roll": LaunchConfiguration("arm_camera_roll"),
++            }
++        )
++        .robot_description_semantic(file_path="config/mirte_master_arm_scan.srdf")
++        .trajectory_execution(file_path="config/moveit_controllers_arm_scan.yaml")
++        .to_moveit_configs()
++    )
++
++    move_group_launch = generate_move_group_launch(moveit_config)
++    return LaunchDescription(
++        [
++            use_sim_time_arg,
++            arm_camera_roll_arg,
++            SetParameter(
++                name="use_sim_time", value=LaunchConfiguration("use_sim_time")
++            ),
++            *move_group_launch.entities,
++        ]
++    )

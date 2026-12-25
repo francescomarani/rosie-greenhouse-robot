@@ -1,0 +1,4 @@
+# Python packages that rosdep does not provide.
+mdp-greenhouse==1.0.7  # simulated climate of the greenhouse, read by the AprilTag bridge
+ultralytics  # YOLO flower and insect detector
+numpy<2  # ROS 2 Humble's cv_bridge is built against NumPy 1

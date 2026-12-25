@@ -1,0 +1,31 @@
+# Third-party packages, pinned to the commits the robot code was built against.
+# Fetched into src/external/ by scripts/fetch_dependencies.sh.
+repositories:
+  mirte-ros-packages:
+    type: git
+    url: https://github.com/mirte-robot/mirte-ros-packages.git
+    version: 131a4c40a6e370a9e3f83d75a3e4c0e817ed5ef9
+  mirte-ros-packages/mirte_telemetrix_cpp/libs/tmx-cpp:
+    type: git
+    url: https://github.com/arendjan/tmx-cpp.git
+    version: 7b67b30cb797aa22c62659d48332cbfa0dbfb557
+  mirte-gazebo:
+    type: git
+    url: https://github.com/mirte-robot/mirte-gazebo.git
+    version: 0126fa9ced1e2d17ffb0c19e9feb0282611420bf
+  mirte_navigation:
+    type: git
+    url: https://github.com/kas-lab/mirte_navigation.git
+    version: 47c05f28adccdecab128f258a73993e300427c2f
+  rplidar_ros:
+    type: git
+    url: https://github.com/Slamtec/rplidar_ros.git
+    version: 24cc9b6dea97e045bda1408eaa867ce730fd3fc3
+  clearpath_mecanum_drive_controller:
+    type: git
+    url: https://github.com/clearpathrobotics/clearpath_mecanum_drive_controller.git
+    version: 5b001053d0de88e28f0fecc8315a55eadeee9522
+  gazebo_grasp_fix:
+    type: git
+    url: https://github.com/RCPRG-ros-pkg/gazebo-grasp-plugin.git
+    version: c4ea016e55622ea305bef07b2f6ee12d8bd07b71

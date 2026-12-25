@@ -1,0 +1,12 @@
+# third-party packages, fetched by scripts/fetch_dependencies.sh
+src/external/
+
+# colcon
+build/
+install/
+log/
+
+__pycache__/
+
+# output of scripts/localisation_test/run.sh
+/localisation_test/

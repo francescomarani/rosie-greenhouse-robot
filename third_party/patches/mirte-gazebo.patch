@@ -1,0 +1,44 @@
+diff --git a/launch/gazebo_mirte_master_empty.launch.xml b/launch/gazebo_mirte_master_empty.launch.xml
+index e44482f..70cde4c 100644
+--- a/launch/gazebo_mirte_master_empty.launch.xml
++++ b/launch/gazebo_mirte_master_empty.launch.xml
+@@ -27,7 +27,7 @@
+ 
+   <!-- And start the ROS2 controller for the arm -->
+ 
+-  <node pkg="controller_manager" exec="spawner" args="joint_state_broadcaster mirte_master_arm_controller mirte_master_gripper_controller">
++  <node pkg="controller_manager" exec="spawner" args="joint_state_broadcaster mirte_master_arm_controller">
+     <param name="use_sim_time" value="true"/>
+   </node>
+ 
+@@ -43,7 +43,9 @@
+   </node>
+ 
+   <!-- And run the twist_muxer to combine these and introduce a timeout -->
+-  <executable cmd="ros2 topic pub /zero_cmd_vel geometry_msgs/msg/Twist {} -r 100" />
++  <!-- work around ros2 topic pub being very verbose by making it print
++       only every 4294967295th message -->
++  <executable cmd="ros2 topic pub /zero_cmd_vel geometry_msgs/msg/Twist {} -r 100 --print=4294967295" />
+   <arg name="twist_mux_config" default="$(find-pkg-share mirte_gazebo)/config/twist_mux.yaml"/>
+   <node pkg="twist_mux" exec="twist_mux">
+     <remap from="/cmd_vel_out" to="/cmd_vel"/>
+diff --git a/launch/spawn_mirte_master.launch.xml b/launch/spawn_mirte_master.launch.xml
+index 6f1b274..c397b6d 100644
+--- a/launch/spawn_mirte_master.launch.xml
++++ b/launch/spawn_mirte_master.launch.xml
+@@ -16,13 +16,14 @@
+   <arg name="sonar_enable" default="True"/>
+   <arg name="lidar_enable" default="True"/>
+   <arg name="depth_camera_enable" default="True"/>
++  <arg name="publish_odom_tf" default="true"/>
+ 
+   <group>
+     <push_ros_namespace namespace="$(var ns_1)"/>
+     <node name="spawn_urdf" pkg="gazebo_ros" exec="spawn_entity.py" output="screen" args="-topic $(var ns_1)/robot_description -entity mirte -b -robot_namespace $(var ns_1) -unpause -x $(var x) -y $(var y) -z $(var z) -R $(var roll) -P $(var pitch) -Y $(var yaw)">        
+     </node>
+     <node pkg="robot_state_publisher" exec="robot_state_publisher">
+-      <param name="robot_description" type="str" value="$(command 'xacro $(var robot_xacro_path) sim:=True arm_enable:=$(var arm_enable) sonar_enable:=$(var sonar_enable) lidar_enable:=$(var lidar_enable) depth_camera_enable:=$(var depth_camera_enable)')" /> 
++      <param name="robot_description" type="str" value="$(command 'xacro $(var robot_xacro_path) sim:=True arm_enable:=$(var arm_enable) sonar_enable:=$(var sonar_enable) lidar_enable:=$(var lidar_enable) depth_camera_enable:=$(var depth_camera_enable) publish_odom_tf:=$(var publish_odom_tf)')" /> 
+       <param name="use_sim_time" value="true"/>
+     </node>
+   </group>
