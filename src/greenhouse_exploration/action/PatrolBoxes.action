@@ -1,0 +1,16 @@
+int32 target_box_count
+float32 confidence_threshold
+int32 max_cycles
+---
+bool success
+string completion_reason
+int32 completed_inspections
+int32 completed_cycles
+---
+string current_state
+string latest_status_message
+int32 confirmed_box_count
+int32 current_box_index
+uint32 current_box_id
+int32 completed_inspections
+int32 completed_cycles

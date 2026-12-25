@@ -1,0 +1,14 @@
+greenhouse_box_detector/GreenhouseBoxDetection box
+float32 standoff_distance
+float32 goal_timeout
+---
+bool success
+string completion_reason
+uint32 box_id
+int32 completed_poses
+---
+string current_state
+string latest_status_message
+uint32 box_id
+int32 current_pose_index
+geometry_msgs/PoseStamped current_goal

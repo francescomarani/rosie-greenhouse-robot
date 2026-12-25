@@ -1,0 +1,18 @@
+int32 target_box_count
+float32 confidence_threshold
+float32 min_frontier_size
+bool stop_when_no_frontiers
+---
+bool success
+string completion_reason
+int32 confirmed_box_count
+greenhouse_box_detector/GreenhouseBoxDetection[] confirmed_boxes
+---
+int32 confirmed_box_count
+int32 total_candidate_boxes
+int32 remaining_frontiers
+string current_state
+geometry_msgs/PoseStamped current_goal
+float32 explored_area
+float32 travelled_distance
+string latest_status_message
