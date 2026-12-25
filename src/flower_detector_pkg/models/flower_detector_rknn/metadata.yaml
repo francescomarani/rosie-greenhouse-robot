@@ -1,0 +1,22 @@
+description: Ultralytics YOLO26n model trained on data.yaml
+author: Ultralytics
+date: '2026-05-23T17:18:04.824596'
+version: 8.4.53
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+batch: 1
+imgsz:
+- 640
+- 640
+names:
+  0: insect
+  1: redFlower
+  2: whiteFlower
+  3: pinkFlower
+args:
+  batch: 1
+  name: rk3566
+channels: 3
+end2end: false
