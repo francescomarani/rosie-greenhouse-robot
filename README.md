@@ -1,6 +1,6 @@
-# ROSIE, a robot that inspects greenhouses
+# Autonomous Greenhouse Inspection Robot
 
-ROSIE starts without a map of the greenhouse. It drives around until it has one, finds the flower boxes, visits them one by one and looks at the plants with the camera on its arm. A web page shows what it finds and lets a person take over.
+The robot, called ROSIE, starts without a map of the greenhouse. It drives around until it has one, finds the flower boxes, visits them one by one and looks at the plants with the camera on its arm. A web page shows what it finds and lets a person take over.
 
 ![The robot drives along a flower box in Gazebo, next to the view of the camera on its arm](media/inspection.gif)
 
